@@ -1,7 +1,7 @@
 public abstract class Leader {
-    private String name;
-    private String country;
-    private int yearsInPower;
+    private final String name;
+    private final String country;
+    private final int yearsInPower;
 
     public Leader(String name, String country, int yearsInPower) {
         if (name == null || country == null || yearsInPower <= 0){
@@ -16,9 +16,9 @@ public abstract class Leader {
     public abstract void giveSpeech();
 
     public void printDetails() {
-        System.out.println("Navn: " + name);
-        System.out.println("Land: " + country);
-        System.out.println("År ved magten: " + yearsInPower);
+        System.out.println("Navn: " + getName());
+        System.out.println("Land: " + getCountry());
+        System.out.println("År ved magten: " + getYearsInPower());
     }
     public String getName() {
     return  name;
