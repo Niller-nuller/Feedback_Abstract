@@ -1,9 +1,13 @@
 public abstract class Leader {
-    protected String name;
-    protected String country;
-    protected int yearsInPower;
+    private String name;
+    private String country;
+    private int yearsInPower;
 
     public Leader(String name, String country, int yearsInPower) {
+        if (name == null || country == null || yearsInPower <= 0){
+            throw new IllegalArgumentException();
+        }
+
         this.name = name;
         this.country = country;
         this.yearsInPower = yearsInPower;
@@ -15,5 +19,14 @@ public abstract class Leader {
         System.out.println("Navn: " + name);
         System.out.println("Land: " + country);
         System.out.println("År ved magten: " + yearsInPower);
+    }
+    public String getName() {
+    return  name;
+    }
+    public String getCountry() {
+        return  country;
+    }
+    public int getYearsInPower() {
+        return  yearsInPower;
     }
 }
